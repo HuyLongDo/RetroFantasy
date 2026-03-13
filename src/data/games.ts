@@ -5,6 +5,7 @@ export interface Game {
   thumbnail: string
   description: string
   featured?: boolean
+  embedUrl?: string
 }
 
 export const categories = [
@@ -105,5 +106,13 @@ export const games: Game[] = [
     category: 'Shooting',
     thumbnail: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400&h=300&fit=crop',
     description: 'Defend Earth from aliens',
+  },
+  {
+    id: '13',
+    title: 'Marvel vs Capcom',
+    category: 'Fighting',
+    thumbnail: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400&h=300&fit=crop',
+    description: 'Defend Earth from aliens',
+    embedUrl: "https://www.retrogames.cc/embed/9123-marvel-vs-capcom-clash-of-super-heroes-980123-usa.html"
   },
 ]

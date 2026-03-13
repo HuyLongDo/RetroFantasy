@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { Search, ArrowLeft, Maximize2 } from 'lucide-react'
 import { games, categories } from '../data/games'
+import { cn } from "../../lib/utils"
+
 
 export default function GamePlayPage() {
   const { id } = useParams<{ id: string }>()
@@ -46,19 +48,25 @@ export default function GamePlayPage() {
           <div className="bg-black rounded-xl overflow-hidden border border-border">
             {/* Game Container */}
             <div className="relative aspect-video bg-black flex items-center justify-center">
-              {/* Placeholder for game embed - User will add iframe here */}
-              <div className="text-center p-8">
-                <div className="w-20 h-20 mx-auto mb-4 bg-card rounded-full flex items-center justify-center border border-border">
-                  <Maximize2 className="w-10 h-10 text-primary" />
+              {(currentGame as any).embedUrl ? (
+                <iframe
+                  src={(currentGame as any).embedUrl}
+                  title={currentGame.title}
+                  className="w-full h-full border-none"
+                  allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope"
+                  allowFullScreen
+                />
+              ) : (
+                <div className="text-center p-8">
+                  <div className="w-20 h-20 mx-auto mb-4 bg-card rounded-full flex items-center justify-center border border-border">
+                    <Maximize2 className="w-10 h-10 text-primary" />
+                  </div>
+                  <h2 className="text-xl font-bold text-foreground mb-2">{currentGame.title}</h2>
+                  <p className="text-muted-foreground text-sm mb-4">
+                    Chưa cập nhật link game
+                  </p>
                 </div>
-                <h2 className="text-xl font-bold text-foreground mb-2">{currentGame.title}</h2>
-                <p className="text-muted-foreground text-sm mb-4">
-                  Them link game nhung tai day
-                </p>
-                <code className="block bg-card px-4 py-2 rounded-lg text-sm text-muted-foreground border border-border">
-                  {'<iframe src="game-url" />'}
-                </code>
-              </div>
+              )}
             </div>
 
             {/* Game Info Bar */}
